@@ -145,9 +145,18 @@ des migrations dans `supabase/migrations/` :
 
 ```
 0001 → 0009  schéma initial, procédures, index, idempotence, commande à distance, rétention
+0009b        colonnes de la vitrine et filtrage livraison, rapatriées depuis la production
 0010         RPC vitrine_par_jeton (fusion vitrine + parcours QR)
 0011         correctifs audit (non-livrables en livraison + RLS zones_livraison)
 ```
+
+> **La base ne se reconstruisait plus depuis zéro.** Neuf colonnes
+> (`restaurants.slogan`, `slug`, `adresse`, `telephone`, `horaires`,
+> `instagram`, `facebook`, `vitrine_active` et `plats.livrable`) avaient été
+> ajoutées en modifiant directement la production et ne figuraient dans aucune
+> migration. `0009b` les rapatrie telles qu'elles tournent en production ; le
+> numéro intercalaire est nécessaire parce que `0010` lit ces colonnes.
+> Toute nouvelle colonne doit passer par une migration.
 
 Renseignez ensuite l'adresse du projet Supabase et la clé publiable dans `js/config.js`.
 Cette clé est **publique par conception** : toute la sécurité repose sur les politiques

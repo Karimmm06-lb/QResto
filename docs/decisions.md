@@ -716,6 +716,8 @@ sa carte, la crédibilité passe par ces petits détails visibles.
 
 ---
 
+<a id="d35"></a>
+
 ### D35 — Rôles caisse / gérant, gardés dans les procédures
 **Type :** architecture · **Statut :** arrêtée
 
@@ -745,6 +747,8 @@ action échouerait. La barrière est en base ; le front n'est que du confort.
 inutilisable comme source d'autorisation.
 
 ---
+
+<a id="d36"></a>
 
 ### D36 — Toute procédure gérant est révoquée de `public, anon`
 **Type :** technique · **Statut :** arrêtée

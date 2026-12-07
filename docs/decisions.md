@@ -716,6 +716,61 @@ sa carte, la crédibilité passe par ces petits détails visibles.
 
 ---
 
+### D35 — Rôles caisse / gérant, gardés dans les procédures
+**Type :** architecture · **Statut :** arrêtée
+
+Un claim `role` dans `app_metadata` (`caisse` ou `gerant`) en complément de
+`restaurant_id`. `mon_role()` le lit, `exiger_gerant()` lève `42501`, et les
+19 procédures du panel gérant appellent cette garde en première instruction.
+Un rôle absent vaut `gerant`, pour que les comptes antérieurs continuent de
+fonctionner sans intervention. Mode opératoire :
+[comptes-staff.md](comptes-staff.md).
+
+*Pourquoi :* jusqu'ici un seul compte par restaurant ouvrait la caisse,
+l'admin et les QR. Le cloisonnement entre restaurants était bon, mais le
+caissier voyait le chiffre d'affaires et pouvait changer les prix. Ce n'est
+pas une faille réseau, c'est une objection commerciale qui revenait à chaque
+démonstration.
+
+*Écarté — un rôle PostgreSQL distinct pour la caisse :* ce serait la solution
+canonique, mais les 13 politiques RLS sont toutes liées à `authenticated`.
+Introduire un rôle séparé aurait cassé les lectures du gérant et imposé de
+réécrire chaque policy. La garde dans les procédures laisse RLS intacte.
+
+*Écarté — un test côté navigateur seulement :* `admin.js` et `qr.js` portent
+bien un test de rôle, mais il n'évite que d'afficher un écran dont chaque
+action échouerait. La barrière est en base ; le front n'est que du confort.
+
+*Écarté — `user_metadata` :* modifiable par l'utilisateur lui-même, donc
+inutilisable comme source d'autorisation.
+
+---
+
+### D36 — Toute procédure gérant est révoquée de `public, anon`
+**Type :** technique · **Statut :** arrêtée
+
+Dans sa migration, chaque procédure réservée au gérant doit porter
+`revoke execute ... from public, anon` puis `grant execute ... to authenticated`.
+Pas `from public` seul.
+
+*Pourquoi :* Supabase pose des `alter default privileges` qui accordent
+`execute` à `anon`, `authenticated` et `service_role` sur toute fonction créée
+dans `public`. `anon` détient donc un grant **explicite**, distinct de
+`PUBLIC` : révoquer `PUBLIC` le laisse intact et ne ferme rien. Constaté en
+production le 2026-12-07 via `aclexplode` — les 19 procédures gérant,
+`security definer`, étaient appelables par un visiteur anonyme.
+
+*Portée réelle du défaut :* le cloisonnement tenait malgré tout, ces
+procédures filtrant toutes sur `mon_restaurant()`, qui vaut `null` pour un
+appelant anonyme — `historique_commandes()` appelée en tant que `anon`
+renvoyait `[]`. C'était une absence de défense en profondeur, pas une fuite.
+
+*Leçon de méthode :* un rejeu sur base vierge ne peut pas révéler ce défaut,
+puisque les fonctions y naissent sans grant explicite. Les droits se
+vérifient sur la base réelle, pas sur une reconstruction.
+
+---
+
 | ID | Sujet | Phase | Statut |
 |---|---|---|---|
 | D23 | Mono-tenant en production | refonte | ✅ arrêtée |
@@ -730,3 +785,5 @@ sa carte, la crédibilité passe par ces petits détails visibles.
 | D32 | Session expirée gérée | refonte | ✅ arrêtée |
 | D33 | Empty state caisse | refonte | ✅ arrêtée |
 | D34 | Footer + mentions légales | refonte | ✅ arrêtée |
+| D35 | Rôles caisse / gérant | sécurité | ✅ arrêtée |
+| D36 | Révocation `public, anon` | sécurité | ✅ arrêtée |

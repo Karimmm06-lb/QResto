@@ -123,7 +123,8 @@ et retombent proprement sur celui-ci quand la session Supabase expire ([D32](doc
 |---|---|
 | [Cahier des charges](docs/cahier-des-charges.md) | Périmètre, acteurs, exigences fonctionnelles, exclusions |
 | [Diagrammes](docs/diagrammes.md) | Contexte, cas d'utilisation, séquence, états, déploiement |
-| [Registre des décisions](docs/decisions.md) | 34 décisions avec justifications et alternatives écartées |
+| [Registre des décisions](docs/decisions.md) | 36 décisions avec justifications et alternatives écartées |
+| [Comptes staff](docs/comptes-staff.md) | Créer un compte de caisse, poser les rôles, vérifier, revenir en arrière |
 | [Modèle de données](docs/06-modele-donnees.md) | MCD, MLD, dictionnaire des 11 tables |
 | [Planification](docs/01-planning.md) · [Analyse](docs/02-analyse.md) · [Conception](docs/03-conception.md) | Phases 1 à 3 |
 | [Tests et audit](docs/05-tests.md) | Tests d'intégration passés, audit sécurité 2026-08-13 |
@@ -195,8 +196,12 @@ Configuration Netlify (`netlify.toml`) :
 | `caisse` | caisse seule | non | non |
 
 Un rôle absent vaut `gerant`, pour que les comptes antérieurs à la migration
-`0013` continuent de fonctionner. Le claim n'entre dans le JWT qu'à l'émission
+`0013` continuent de fonctionner. La séparation ne devient donc réelle qu'une
+fois les rôles posés à la main, et le claim n'entre dans le JWT qu'à l'émission
 d'un nouveau jeton : après l'avoir posé, le compte doit se reconnecter.
+
+**Marche à suivre complète**, avec les appels d'API, les requêtes de
+vérification et le retour en arrière : [`docs/comptes-staff.md`](docs/comptes-staff.md).
 
 Pour le pilote actuel :
 

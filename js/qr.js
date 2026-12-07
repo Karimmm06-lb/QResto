@@ -31,6 +31,11 @@ function carte(resto, table, url) {
 async function ouvrirSession(user) {
   restaurantId = user.app_metadata?.restaurant_id;
   if (!restaurantId) { erreur("Ce compte n'est rattaché à aucun restaurant."); return; }
+  // Voir admin.js : rôle absent = gérant, la barrière réelle est en base.
+  if ((user.app_metadata?.role || 'gerant') !== 'gerant') {
+    erreur("Ce compte est un compte de caisse : la planche de QR ne lui est pas accessible.");
+    return;
+  }
 
   $('#loginView').style.display = 'none';
   $('#barre').style.display = '';

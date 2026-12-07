@@ -149,6 +149,7 @@ des migrations dans `supabase/migrations/` :
 0010         RPC vitrine_par_jeton (fusion vitrine + parcours QR)
 0011         correctifs audit (non-livrables en livraison + RLS zones_livraison)
 0012         procédures du panel gérant, rapatriées depuis la production
+0013         séparation des rôles caisse / gérant
 ```
 
 > **La base ne se reconstruisait plus depuis zéro.** Deux dérives avaient été
@@ -185,10 +186,21 @@ Configuration Netlify (`netlify.toml`) :
 
 ### Comptes staff
 
-Un compte auth par restaurant (`app_metadata.restaurant_id` définit le cloisonnement).
+`app_metadata.restaurant_id` définit le cloisonnement entre restaurants, et
+`app_metadata.role` le niveau d'accès à l'intérieur d'un restaurant :
+
+| Rôle | Accès | Peut changer les prix | Voit le chiffre d'affaires |
+|---|---|---|---|
+| `gerant` | caisse + admin + qr | oui | oui |
+| `caisse` | caisse seule | non | non |
+
+Un rôle absent vaut `gerant`, pour que les comptes antérieurs à la migration
+`0013` continuent de fonctionner. Le claim n'entre dans le JWT qu'à l'émission
+d'un nouveau jeton : après l'avoir posé, le compte doit se reconnecter.
+
 Pour le pilote actuel :
 
-- `team@qresto.dz` — Team Restaurant (accès caisse + admin + qr)
+- `team@qresto.dz` — Team Restaurant (rôle `gerant`)
 
 ---
 

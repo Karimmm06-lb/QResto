@@ -653,6 +653,14 @@ document.addEventListener('input', e => {
 async function ouvrirSession(user) {
   restaurantId = user.app_metadata?.restaurant_id;
   if (!restaurantId) { erreur("Ce compte n'est rattaché à aucun restaurant."); return; }
+  // Rôle absent = gérant, pour que les comptes antérieurs à la migration 0013
+  // continuent d'ouvrir le panel. La vraie barrière est côté base : les
+  // procédures appellent exiger_gerant(), ce test n'évite que d'afficher un
+  // écran dont chaque action échouerait.
+  if ((user.app_metadata?.role || 'gerant') !== 'gerant') {
+    erreur("Ce compte est un compte de caisse : le panel gérant ne lui est pas accessible.");
+    return;
+  }
   $('#loginView').style.display = 'none';
   $('#barre').style.display = '';
   $('#appView').style.display = '';

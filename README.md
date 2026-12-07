@@ -148,15 +148,25 @@ des migrations dans `supabase/migrations/` :
 0009b        colonnes de la vitrine et filtrage livraison, rapatriées depuis la production
 0010         RPC vitrine_par_jeton (fusion vitrine + parcours QR)
 0011         correctifs audit (non-livrables en livraison + RLS zones_livraison)
+0012         procédures du panel gérant, rapatriées depuis la production
 ```
 
-> **La base ne se reconstruisait plus depuis zéro.** Neuf colonnes
+> **La base ne se reconstruisait plus depuis zéro.** Deux dérives avaient été
+> introduites en modifiant directement la production : neuf colonnes
 > (`restaurants.slogan`, `slug`, `adresse`, `telephone`, `horaires`,
-> `instagram`, `facebook`, `vitrine_active` et `plats.livrable`) avaient été
-> ajoutées en modifiant directement la production et ne figuraient dans aucune
-> migration. `0009b` les rapatrie telles qu'elles tournent en production ; le
-> numéro intercalaire est nécessaire parce que `0010` lit ces colonnes.
-> Toute nouvelle colonne doit passer par une migration.
+> `instagram`, `facebook`, `vitrine_active` et `plats.livrable`) et les
+> 21 procédures du panel gérant existaient dans Supabase sans figurer dans
+> aucune migration. `0009b` et `0012` les rapatrient telles qu'elles tournent
+> en production ; le numéro intercalaire `0009b` est nécessaire parce que
+> `0010` lit ces colonnes. La chaîne rejouée sur un PostgreSQL vierge
+> reconstruit désormais les 116 colonnes de production à l'identique.
+> Toute nouvelle colonne ou procédure doit passer par une migration.
+
+> **Droits par défaut de Supabase.** Toute fonction créée dans `public` depuis
+> l'éditeur SQL reçoit `execute` pour `anon`, `authenticated` et
+> `service_role`, par `alter default privileges`. Une procédure réservée au
+> gérant doit donc être explicitement révoquée de `public, anon` — révoquer
+> `public` seul laisse le grant de `anon` en place.
 
 Renseignez ensuite l'adresse du projet Supabase et la clé publiable dans `js/config.js`.
 Cette clé est **publique par conception** : toute la sécurité repose sur les politiques

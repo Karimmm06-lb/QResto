@@ -213,6 +213,8 @@ pilote en ajoute.
 
 ## Décisions arrêtées
 
+<a id="d1"></a>
+
 ### D1 — Unité de facturation : la session de table
 **Type :** métier · **Statut :** arrêtée
 
@@ -228,6 +230,8 @@ service à table.
 
 ---
 
+<a id="d2"></a>
+
 ### D2 — Exécution directe, sans validation humaine
 **Type :** produit · **Statut :** arrêtée
 
@@ -240,6 +244,8 @@ le caissier — le problème d'origine ne serait pas résolu.
 *Réserve prévue :* `restaurants.validation_requise`, désactivé par défaut.
 
 ---
+
+<a id="d3a"></a>
 
 ### D3a — Contrôle d'accès par jeton statique
 **Type :** architecture · **Statut :** arrêtée
@@ -263,6 +269,8 @@ en 4G, IP dynamiques et partagées).
 
 ---
 
+<a id="d3b"></a>
+
 ### D3b — Prénom du convive
 **Type :** produit · **Statut :** arrêtée
 
@@ -276,6 +284,8 @@ assiette à la bonne personne.
 attaquant saisit n'importe quel prénom.
 
 ---
+
+<a id="d4"></a>
 
 ### D4 — Multi-tenant dès le départ
 **Type :** architecture · **Statut :** arrêtée
@@ -291,6 +301,8 @@ dans `user_metadata` — cette dernière est modifiable par l'utilisateur lui-m�
 
 ---
 
+<a id="d5"></a>
+
 ### D5 — Déclinaisons obligatoires
 **Type :** métier · **Statut :** arrêtée
 
@@ -304,6 +316,8 @@ deux chemins de lecture et des incohérences de prix.
 *Alternative écartée à tort :* suppléments cumulables — voir D5-bis.
 
 ---
+
+<a id="d5-bis"></a>
 
 ### D5-bis — Suppléments rattachés à la ligne de commande
 **Type :** métier · **Statut :** arrêtée · **Corrige D5**
@@ -339,6 +353,8 @@ suffi à l'invalider.
 
 ---
 
+<a id="d6"></a>
+
 ### D6 — Disponibilité manuelle
 **Type :** métier · **Statut :** arrêtée
 
@@ -349,6 +365,8 @@ jour au produit près, qu'aucun établissement cible ne tient. Un stock faux est
 qu'aucun stock.
 
 ---
+
+<a id="d7"></a>
 
 ### D7 — Annulation par la caisse, motif après impression
 **Type :** métier · **Statut :** arrêtée
@@ -362,6 +380,8 @@ ouvrirait la porte à l'annulation après cuisson.
 
 ---
 
+<a id="d8"></a>
+
 ### D8 — Temps d'attente indicatif
 **Type :** produit · **Statut :** arrêtée
 
@@ -372,6 +392,8 @@ par restaurant.
 confiance.
 
 ---
+
+<a id="d9"></a>
 
 ### D9 — Un compte authentifié par restaurant
 **Type :** technique · **Statut :** arrêtée
@@ -384,6 +406,8 @@ supposent une gestion d'utilisateurs que personne ne demande.
 *Limite acceptée :* le journal d'audit identifie « la caisse », pas la personne.
 
 ---
+
+<a id="d21"></a>
 
 ### D21 — Expiration et clôture de journée
 **Type :** métier · **Statut :** arrêtée
@@ -399,6 +423,8 @@ ouvert jusqu'à 1 h verrait sinon son service coupé en deux.
 ce sont des anomalies, pas des ventes.
 
 ---
+
+<a id="d22"></a>
 
 ### D22 — Suivi de commande côté client par interrogation périodique
 **Type :** architecture · **Statut :** arrêtée
@@ -425,6 +451,8 @@ gain imperceptible.
 
 ## Décisions non ouvertes (phases ultérieures)
 
+<a id="d10"></a>
+
 ### D10 — Idempotence par clé d'envoi
 **Type :** technique · **Statut :** arrêtée
 
@@ -446,6 +474,8 @@ prolonger la session.
 *Vérifié :* trois envois consécutifs avec la même clé produisent une seule commande.
 
 ---
+
+<a id="d16"></a>
 
 ### D16 — Rétention : purger l'identité, conserver les montants
 **Type :** technique · **Statut :** arrêtée
@@ -496,6 +526,8 @@ pages publiques (`resto.html` marketing + `client.html` scan QR) avec deux
 identités visuelles différentes, un code multi-tenant lourd pour un seul client
 en production, et plusieurs frictions cachées repérées en audit.
 
+<a id="d23"></a>
+
 ### D23 — Mono-tenant en production, code multi-tenant conservé
 **Type :** produit · **Statut :** arrêtée
 
@@ -515,6 +547,8 @@ dans `auth.users`, tous les liens croisés (sessions, commandes, plats,
 catégories, tables, zones) suivent.
 
 ---
+
+<a id="d24"></a>
 
 ### D24 — Fusion vitrine + parcours QR sur une seule page
 **Type :** produit · **Statut :** arrêtée · **Révise E0**
@@ -546,6 +580,8 @@ allers-retours réseau au scan.
 
 ---
 
+<a id="d25"></a>
+
 ### D25 — Le bouton « Sur place » n'apparaît qu'après scan d'un QR
 **Type :** métier · **Statut :** arrêtée
 
@@ -560,6 +596,8 @@ qui envoie 10 commandes bidons à la table 7. Le QR physique reste la garantie
 de présence.
 
 ---
+
+<a id="d26"></a>
 
 ### D26 — URLs propres sans `.html`
 **Type :** technique · **Statut :** arrêtée
@@ -579,6 +617,8 @@ utilisant `location.origin + '/resto.html?t='`, insensible au chemin depuis
 lequel `qr.html` est chargée.
 
 ---
+
+<a id="d27"></a>
 
 ### D27 — Correctifs de sécurité relevés à l'audit du 2026-08-13
 **Type :** technique · **Statut :** arrêtée
@@ -606,6 +646,8 @@ la vitrine → OK.
 
 ---
 
+<a id="d28"></a>
+
 ### D28 — PWA installable, favicon SVG, Open Graph, Schema.org
 **Type :** produit · **Statut :** arrêtée
 
@@ -631,6 +673,8 @@ caisse depuis chez lui).
 
 ---
 
+<a id="d29"></a>
+
 ### D29 — Trilingue FR / AR / EN avec RTL arabe
 **Type :** produit · **Statut :** arrêtée
 
@@ -649,6 +693,8 @@ alourdir le back-office : l'i18n vit dans la base, pas dans le code.
 
 ---
 
+<a id="d30"></a>
+
 ### D30 — Dark mode réservé à la caisse
 **Type :** produit · **Statut :** arrêtée
 
@@ -660,6 +706,8 @@ qui finit son service à minuit devant son écran, si. Faire du dark partout
 aurait coûté un refactoring complet de la palette vitrine sans bénéfice réel.
 
 ---
+
+<a id="d31"></a>
 
 ### D31 — Cache-busting automatique via `COMMIT_REF`
 **Type :** technique · **Statut :** arrêtée
@@ -674,6 +722,8 @@ correctif était une source d'oublis. Un caissier qui ne voit pas un fix parce
 qu'il a l'ancien JS en cache est un caissier qui appelle pour un « bug ».
 
 ---
+
+<a id="d32"></a>
 
 ### D32 — Session Supabase expirée : bascule propre vers le login
 **Type :** technique · **Statut :** arrêtée
@@ -690,6 +740,8 @@ qu'il suffisait de reconnexion.
 
 ---
 
+<a id="d33"></a>
+
 ### D33 — Empty state accueillant sur la caisse
 **Type :** produit · **Statut :** arrêtée
 
@@ -701,6 +753,8 @@ rassure le caissier que le poste fonctionne et rappelle ce qu'il faut attendre.
 caissier peu familier avec le logiciel.
 
 ---
+
+<a id="d34"></a>
 
 ### D34 — Footer vitrine + page mentions légales
 **Type :** produit · **Statut :** arrêtée

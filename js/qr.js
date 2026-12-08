@@ -56,16 +56,38 @@ async function ouvrirSession(user) {
   // Garde-fou : générer les QR depuis localhost produit des URLs qui ne
   // fonctionnent que sur le PC du développeur. Un caissier qui imprimerait
   // 12 QR bidons et les poserait sur les tables perdrait un service entier.
+  //
+  // Même danger, plus sournois : le dépôt est déployé sur plusieurs hôtes
+  // (netlify.toml et vercel.json). Une planche imprimée depuis un duplicata
+  // grave ce duplicata dans le carton posé sur la table — les QR marchent au
+  // moment du test, puis meurent si cet hôte est retiré. D'où la comparaison
+  // à CONFIG.hoteOfficiel (D37).
   const enLocal = /^(localhost|127\.|10\.|192\.168\.)/i.test(location.hostname);
+  const horsHoteOfficiel = !enLocal
+    && !!CONFIG.hoteOfficiel
+    && location.hostname !== CONFIG.hoteOfficiel;
+
+  const urlOfficielle = `https://${CONFIG.hoteOfficiel}/qr`;
+  let avertissement = null;
+
   if (enLocal) {
-    const avert = document.createElement('div');
-    avert.className = 'alerte-local';
-    avert.innerHTML = `
+    avertissement = `
       <strong>⚠️ Vous êtes en local (${location.origin}).</strong>
       Ces QR pointent vers votre PC — ils ne fonctionneront pas
       depuis un téléphone au restaurant. Ouvrez le site en ligne
-      (par exemple <code>https://qresto-team.netlify.app/qr.html</code>)
-      pour imprimer les QR à distribuer.`;
+      (<code>${urlOfficielle}</code>) pour imprimer les QR à distribuer.`;
+  } else if (horsHoteOfficiel) {
+    avertissement = `
+      <strong>⚠️ Ce n'est pas l'adresse officielle (${location.hostname}).</strong>
+      Les QR imprimés depuis cette page pointeront vers
+      <code>${location.hostname}</code> et cesseront de fonctionner si cet
+      hôte est retiré. Imprimez depuis <code>${urlOfficielle}</code>.`;
+  }
+
+  if (avertissement) {
+    const avert = document.createElement('div');
+    avert.className = 'alerte-local';
+    avert.innerHTML = avertissement;
     $('#consigne').parentNode.insertBefore(avert, $('#consigne'));
   }
 

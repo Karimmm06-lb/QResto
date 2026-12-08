@@ -12,4 +12,8 @@ const CONFIG = {
   cle: 'sb_publishable_iU2BNhoN4tBG_GEGMnLRtw_5kxoPfNV',
   // D22 : le client anonyme interroge, il ne peut pas s'abonner.
   intervalleSuivi: 10000,
+  // D37 : hôte officiel du pilote. Les QR gravent location.origin au moment de
+  // l'impression (voir js/qr.js) : une planche imprimée depuis un autre hôte
+  // produit des QR qui pointent ailleurs. Sert au garde-fou de la page /qr.
+  hoteOfficiel: 'qresto-team.netlify.app',
 };

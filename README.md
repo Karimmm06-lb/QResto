@@ -123,7 +123,7 @@ et retombent proprement sur celui-ci quand la session Supabase expire ([D32](doc
 |---|---|
 | [Cahier des charges](docs/cahier-des-charges.md) | Périmètre, acteurs, exigences fonctionnelles, exclusions |
 | [Diagrammes](docs/diagrammes.md) | Contexte, cas d'utilisation, séquence, états, déploiement |
-| [Registre des décisions](docs/decisions.md) | 36 décisions avec justifications et alternatives écartées |
+| [Registre des décisions](docs/decisions.md) | 37 décisions avec justifications et alternatives écartées |
 | [Comptes staff](docs/comptes-staff.md) | Créer un compte de caisse, poser les rôles, vérifier, revenir en arrière |
 | [Modèle de données](docs/06-modele-donnees.md) | MCD, MLD, dictionnaire des 11 tables |
 | [Planification](docs/01-planning.md) · [Analyse](docs/02-analyse.md) · [Conception](docs/03-conception.md) | Phases 1 à 3 |
@@ -184,6 +184,15 @@ Configuration Netlify (`netlify.toml`) :
 - Rewrites `/caisse`, `/admin`, `/qr`, `/resto`, `/mentions-legales` → `.html` correspondant
 - Redirection `/client.html` → `/resto.html` (couvre les QR déjà imprimés)
 - En-têtes de sécurité : CSP stricte, HSTS, Permissions-Policy, X-Frame-Options
+
+> **Un seul hôte fait foi : `qresto-team.netlify.app`** ([D37](docs/decisions.md#d37)).
+> Le dépôt porte aussi un `vercel.json`, et cet hôte-là sert le même site, à
+> jour. Ce n'est pas anodin : `js/qr.js` construit les QR depuis
+> `location.origin`, donc **une planche imprimée depuis un duplicata grave ce
+> duplicata dans le carton posé sur la table**. Elle fonctionne au test, puis
+> meurt le jour où ce duplicata est retiré. La page `/qr` avertit désormais
+> quand on l'ouvre ailleurs que sur l'hôte officiel, nommé dans
+> `CONFIG.hoteOfficiel`.
 
 ### Comptes staff
 

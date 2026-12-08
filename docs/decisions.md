@@ -829,6 +829,36 @@ vérifient sur la base réelle, pas sur une reconstruction.
 
 ---
 
+<a id="d37"></a>
+
+### D37 — `qresto-team.netlify.app` est l'hôte officiel
+**Type :** architecture · **Statut :** arrêtée
+
+Le dépôt porte deux configurations de déploiement, `netlify.toml` et
+`vercel.json`, et les deux hôtes servent le site, à jour, depuis `main`.
+**Netlify est l'hôte officiel.** `CONFIG.hoteOfficiel` le nomme, et la page
+`/qr` avertit quand on l'ouvre ailleurs.
+
+*Pourquoi il faut trancher :* `js/qr.js` construit les QR depuis
+`location.origin`. Un QR n'est pas une page, c'est un carton posé sur une
+table : il grave l'hôte utilisé à l'impression et survit des mois. Une planche
+imprimée depuis un duplicata fonctionne au moment du test, puis meurt le jour
+où ce duplicata est retiré — sans que personne ne relie la panne à la cause.
+
+*Conséquence opérationnelle :* aucun hôte ne peut être retiré sans savoir
+quels QR en dépendent. Pour le pilote, la vérification est physique : scanner
+un carton d'une table et lire le domaine qui s'ouvre.
+
+*Écarté — déduire l'hôte de `location.origin` sans le déclarer :* c'est le
+comportement actuel, et c'est précisément le piège. Le code ne peut pas
+distinguer « l'hôte depuis lequel on imprime » de « l'hôte qui durera ».
+
+*Écarté — graver une URL absolue en dur dans les QR :* casserait le
+développement local, où les QR doivent pointer vers la machine du
+développeur. Le garde-fou avertit plutôt qu'il ne contraint.
+
+---
+
 | ID | Sujet | Phase | Statut |
 |---|---|---|---|
 | D23 | Mono-tenant en production | refonte | ✅ arrêtée |
@@ -845,3 +875,4 @@ vérifient sur la base réelle, pas sur une reconstruction.
 | D34 | Footer + mentions légales | refonte | ✅ arrêtée |
 | D35 | Rôles caisse / gérant | sécurité | ✅ arrêtée |
 | D36 | Révocation `public, anon` | sécurité | ✅ arrêtée |
+| D37 | Netlify = hôte officiel | exploitation | ✅ arrêtée |
